@@ -9,7 +9,11 @@
   },
   "packageManager": "pnpm@11.5.2",
   "devDependencies": {
+    "@types/matter-js": "^0.20.2",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0"
   }
 }

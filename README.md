@@ -1,32 +1,36 @@
-# My Advent of AI Slop entry
+# Wonka’s Goldberg Toy Factory (Advent of AI Slop, Day 6)
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+An interactive 2D Rube Goldberg toy-making contraption builder styled after the 1971 *Willy Wonka & the Chocolate Factory* Inventing Room, built for Day 6 ("Goldberg’s toy factory") of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/6/).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+## What was built
 
-## Publishing
+- **10 Escalating Inventing Room Levels (`src/levels.ts`, `src/physics.ts`)**:
+  - Powered by deterministic fixed-timestep 2D rigid-body physics (`matter-js`).
+  - Each level increases the challenge by requiring one more element to be changed or added — starting at **1 element** in Level 1 up to **10 elements** in Level 10 (`tuned + added = level number`).
+  - Contraption elements include Candy Cane Ramps, Marshmallow Taffy Trampolines, Snozzberry Pinball Bumpers, Fizzy Lifting Fans, Whipple-Scrumptious Conveyors, Oompa Seesaws, Chocolate Paddlewheels, Giant Wonka-Bar Dominoes, Augustus’s Pneumatic Vacuum Pipes, Golden Egg Drop Switches, and Golden Glaze Bells.
+- **1971 Wonka Inventing Room Visuals & Audio (`src/renderer.ts`, `src/audio.ts`)**:
+  - Technicolor velvet-plum & brass Inventing Room backdrop with arched Victorian factory windows, boiler gears, wobbling pressure gauge, animated Oompa Loompa helpers, and a flowing Chocolate River along the factory floor.
+  - Drag-and-drop Toymaker’s Satchel, on-canvas drag & rotation gizmo (`Q`/`E`/`R`, `F` to flip, `Space` to pull the lever), Oompa Blueprint Hint ghosts (`H`), and Golden Ticket celebrations.
+  - Synthesized Web Audio sound effects for levers, taffy bounces, pinball chimes, fizzy bubbles, domino clacks, pneumatic whooshes, chocolate splashes, and calliope win fanfare.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- **Physics engine**: [Matter.js](https://brm.io/matter-js/) (`matter-js`)
+- **Typography**: [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative) and [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) via Google Fonts
+- **Artwork & Audio**: Custom HTML5 Canvas 2D artwork and procedural Web Audio API synthesis (no external image or audio assets)
+- **Aesthetic inspiration**: *Willy Wonka & the Chocolate Factory* (1971)
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- **Model**: Gemini 4 Hydrogen (High)
+- **Agent**: Antigravity
+- **Tokens used**: Not exposed inside the agent runtime (tracked in the Antigravity session UI)
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm dev                # http://localhost:5173/
+pnpm build              # typecheck and build to dist/
+node scripts/verify-levels.ts   # verify all 10 levels solve cleanly
 ```
